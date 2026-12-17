@@ -87,7 +87,7 @@ explorebtn.onclick = async function(event) {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/recommend?movie_id=" + movie
+            "https://movie-recommendation-api-xud9.onrender.com/recommend?movie_id=" + movie
         );
 
         const data = await response.json();
