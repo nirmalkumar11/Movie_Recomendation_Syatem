@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aura cinemas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;700;900&amp;family=Manrope:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#004689",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "on-secondary": "#480081",
+                        "tertiary": "#a7c8ff",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "error-container": "#93000a",
+                        "outline": "#af8782",
+                        "on-tertiary": "#003061",
+                        "on-tertiary-container": "#f8f9ff",
+                        "on-surface-variant": "#e9bcb6",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#0072d7",
+                        "outline-variant": "#5e3f3b",
+                        "primary-fixed": "#ffdad5",
+                        "secondary": "#dcb8ff",
+                        "secondary-container": "#7701d0",
+                        "secondary-fixed": "#efdbff",
+                        "surface-variant": "#353534",
+                        "inverse-surface": "#e5e2e1",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#930007",
+                        "inverse-primary": "#c0000c",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#d5e3ff",
+                        "on-primary-fixed": "#410001",
+                        "primary-container": "#e50914",
+                        "surface-tint": "#ffb4aa",
+                        "on-tertiary-fixed": "#001b3c",
+                        "on-secondary-container": "#dcb7ff",
+                        "on-primary-container": "#fff7f6",
+                        "on-secondary-fixed": "#2c0051",
+                        "surface-bright": "#393939",
+                        "tertiary-fixed-dim": "#a7c8ff",
+                        "primary": "#ffb4aa",
+                        "on-primary": "#690003",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .cinematic-gradient {
+            background: linear-gradient(135deg, #ffb4aa 0%, #e50914 100%);
+        }
+        
+        .glass-overlay {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(24px);
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white">
+    <!-- TopAppBar Shell  -->
+    <header class="bg-[#131313] dark:bg-[#131313] docked full-width top-0 z-50">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+            <div class="text-2xl font-black tracking-tighter text-[#e50914] uppercase font-headline">
+                Aura cinemas
+            </div>
+            <nav class="hidden md:flex items-center space-x-10 font-manrope font-bold text-[11px] tracking-widest uppercase">
+                <a class="text-[#ffb4aa] border-b-2 border-[#e50914] pb-1" href="#">Premiere</a>
+                <a class="text-[#e5e2e1] opacity-70 hover:bg-[#353534]/60 hover:backdrop-blur-xl transition-all px-2 py-1 rounded" href="#">Discover</a>
+                <a class="text-[#e5e2e1] opacity-70 hover:bg-[#353534]/60 hover:backdrop-blur-xl transition-all px-2 py-1 rounded" href="#">Watchlist</a>
+                <a class="text-[#e5e2e1] opacity-70 hover:bg-[#353534]/60 hover:backdrop-blur-xl transition-all px-2 py-1 rounded" href="#">Profile</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-[#353534]/60 transition-all">
+<span class="material-symbols-outlined text-[#ffb4aa]">movie_filter</span>
+</button>
+                <button class="p-2 rounded-full hover:bg-[#353534]/60 transition-all">
+<span class="material-symbols-outlined text-[#ffb4aa]">account_circle</span>
+</button>
+            </div>
+        </div>
+    </header>
+    <main class="min-h-screen pb-32">
+
+        <section class="relative pt-12 pb-24 px-8 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-16">
+                <div class="max-w-3xl">
+                    <span class="font-label text-secondary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Curated Selection</span>
+                    <h1 class="font-headline text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter mb-8">
+                        FIND YOUR<br/><span class="text-primary-container">NEXT OBSESSION.</span>
+                    </h1>
+                    <p class="text-on-surface-variant text-lg max-w-xl font-light leading-relaxed">
+                        Deep dive into cinema's most compelling narratives. Select a film that moved you, and we'll unveil the threads that connect it to your next favorite story.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-[400px]">
+                    <div class="relative group">
+                        <select id="dropSelect" class="select-box mt-4 w-full cinematic-gradient text-white px-8 py-4 rounded-full font-manrope font-bold text-sm tracking-widest flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(229,9,20,0.4)] transition-all uppercase">
+
+                            <option value="">Select a movie...</option>
+                            <option value="Avatar">Avatar</option>
+                            <option value="Pirates of the Caribbean: At World's End">Pirates of the Caribbean: At World's End</option>
+                            <option value="Spectre">Spectre</option>
+                            <option value="The Dark Knight Rises">The Dark Knight Rises</option>
+                            <option value="John Carter">John Carter</option>
+                            <option value="Spider-Man 3">Spider-Man 3</option>
+                            <option value="Tangled">Tangled</option>
+                            <option value="Avengers: Age of Ultron">Avengers: Age of Ultron</option>
+                            <option value="Harry Potter and the Half-Blood Prince">Harry Potter and the Half-Blood Prince</option>
+                            <option value="Batman v Superman: Dawn of Justice">Batman v Superman: Dawn of Justice</option>
+                            <option value="Titanic">Titanic</option>
+                            <option value="Jurassic World">Jurassic World</option>
+                            <option value="Skyfall">Skyfall</option>
+                            <option value="Iron Man 3">Iron Man 3</option>
+                            <option value="TRON: Legacy">TRON: Legacy</option>
+                          
+                          </select>
+
+                    </div><button id="explorebtn" class="mt-4 w-full cinematic-gradient text-white px-8 py-4 rounded-full font-manrope font-bold text-sm tracking-widest flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(229,9,20,0.4)] transition-all uppercase">
+                                    EXPLORE SIMILAR <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+                </div>
+            </div>
+
+            <div class="space-y-12">
+                <div class="flex items-baseline justify-between">
+                    <h2 class="font-headline text-3xl font-black tracking-tighter uppercase italic">The Director's Cut</h2>
+                    <div class="h-px flex-grow mx-8 bg-outline-variant/15 hidden md:block"></div>
+                    <span class="text-secondary text-[10px] font-bold tracking-[0.4em] uppercase">Showing 10 Similar Titles</span>
+                </div>
+
+                <!-- <div class="grid grid-cols-1 md:grid-cols-12 gap-6"> -->
+
+                <div id="loadingIcon" style="display: none;">
+
+                    <button class="btn btn-primary" type="button" disabled>
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            Loading...
+                          </button>
+
+                </div>
+
+                <!-- -------______------_______---- -->
+                <div id="movieContent" style="display: flex; flex-direction: row;" style="display: block;">
+
+                    <div class="md:col-span-6 lg:col-span-5 group relative rounded-xl overflow-hidden ">
+                        <div class="aspect-[4/9] md:aspect-auto md:h-[700px] relative overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Epic mountain landscape movie poster" src="https://image.tmdb.org/t/p/w500/eg8XHjA7jkM3ulBLnfGTczR9ytI.jpg" id="mostMATCHImg" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-10 w-full">
+                                <div class="flex gap-2 mb-4">
+                                    <span class="px-3 py-1 bg-surface-container-highest text-[10px] font-bold text-on-surface tracking-widest uppercase rounded-md" id="mostMatchRate">7.3 IMDB</span>
+                                    <span class="px-3 py-1 bg-primary-container text-[10px] font-bold text-white tracking-widest uppercase rounded-md">Most Match</span>
+                                </div>
+                                <h3 class="font-headline text-5xl font-black tracking-tighter mb-2 leading-none uppercase" id="mostMatchTitle">Spider-Man 2</h3>
+                                <div class="flex items-center gap-4 text-secondary text-xs font-bold uppercase tracking-widest">
+                                    <span id="MostMatchGenre">Action / Adventure</span></span>
+                                    <span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+                                    <span id="MostMatchDate">2004</span>
+                                    <span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+                                </div>
+                                <p class="mt-6 text-on-surface-variant font-light line-clamp-2 max-w-md" id="MostMatchTag">
+                                    There's a hero in all of us.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- md:col-span-6 lg:col-span-7 no-scrollbar overflow-x-auto overflow-y-hidden -->
+                    <!-- <div id="" class="md:col-span-6 lg:col-span-7 grid grid-cols-2 lg:grid-cols-3 gap-6"> -->
+                    <div id="lessmatch" class="d-flex flex-column md:col-span-6  lg:col-span-7 no-scrollbar overflow-x-auto overflow-y-hidden">
+
+                        <div class="d-flex flex-row " style="margin-top: 10px; overflow-x: auto; scrollbar-width: none;" id="lessFirst">
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/kjdJntyBeEvqm9w97QGBdxPptzj.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    Spider-Man
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Action / Adventure
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/6esL8UH2sXXqbfbaV6bFEUBCDOr.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    The Lovers
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Action / Science Fiction
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/lHjpwv1Yv2RcGcTQb4Lc1cKw1y9.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    Arachnophobia
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Comedy / Horror
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/vhs3P0JwqzlgfBqhjnCWDEOtDmS.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    Superman IV: The Quest for Peace
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Action / Adventure
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div id="lessSecond" class="d-flex flex-row " style="margin-top: 10px; overflow-x: auto; scrollbar-width: none;">
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/h2UzUndAmuqJsluhCK7vZuVjyhu.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    From a Whisper to a Scream
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Action / Horror
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/bU7nTmvmy0h3VUP01v1T2imgH6N.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    The Amazing Spider-Man 2
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Action / Adventure
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/m81tA5hmjJ4Xzp3Yxs0dcnl8B1q.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    Desert Blue
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Comedy / Drama
+                                </p>
+                            </div>
+
+                            <div class="group cursor-pointer" style="margin: 0px 10px 10px 10px;">
+                                <div class="aspect-[2/3] rounded-xl overflow-hidden relative mb-4 bg-surface-container-high">
+                                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://image.tmdb.org/t/p/w500/5blAumPPS6vX6zcUlt9oIhOEheK.jpg" alt="movie poster">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        <div class="glass-overlay p-3 rounded-lg flex items-center justify-between">
+                                            <span class="material-symbols-outlined text-primary">
+                                                play_circle
+                                            </span>
+                                            <span class="material-symbols-outlined text-on-surface">
+                                                bookmark_add
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline font-bold text-lg leading-tight uppercase tracking-tight">
+                                    Eight Legged Freaks
+                                </h4>
+                                <p class="text-secondary text-[10px] font-bold uppercase tracking-widest mt-1">
+                                    Horror / Thriller
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- -------------- -->
+
+                <!-- </div> -->
+            </div>
+        </section>
+
+
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-6 pb-6 pt-2 bg-[#131313]/90 dark:bg-[#131313]/90 backdrop-blur-2xl shadow-[0_-8px_40px_rgba(229,9,20,0.15)] rounded-t-[2rem] ">
+        <a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#ffb4aa] to-[#e50914] text-white rounded-full p-3 mb-2 transform -translate-y-2 shadow-lg active:scale-90 transition-transform " href="# ">
+            <span class="material-symbols-outlined " style="font-variation-settings: 'FILL' 1; ">theaters</span>
+            <span class="font-manrope text-[10px] uppercase tracking-widest font-bold mt-1 ">Premiere</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#e5e2e1] opacity-50 p-2 active:scale-90 transition-transform hover:opacity-100 " href="# ">
+            <span class="material-symbols-outlined ">explore</span>
+            <span class="font-manrope text-[10px] uppercase tracking-widest font-bold mt-1 ">Discover</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#e5e2e1] opacity-50 p-2 active:scale-90 transition-transform hover:opacity-100 " href="# ">
+            <span class="material-symbols-outlined ">bookmark_heart</span>
+            <span class="font-manrope text-[10px] uppercase tracking-widest font-bold mt-1 ">Watchlist</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#e5e2e1] opacity-50 p-2 active:scale-90 transition-transform hover:opacity-100 " href="# ">
+            <span class="material-symbols-outlined ">person</span>
+            <span class="font-manrope text-[10px] uppercase tracking-widest font-bold mt-1 ">Profile</span>
+        </a>
+    </nav>
+    <script src="script.js "></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js "></script>
+    <!-- Bootstrap JS (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+<!-- 
+<!DOCTYPE html>
+<html class="dark " lang="en ">
+
+<head>
+    <meta charset="utf-8 " />
+    <meta name="viewport " content="width=device-width, initial-scale=1.0 " />
+
+    <title>Movie Recommender</title>
+
+    <script src="https://cdn.tailwindcss.com "></script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* 🔥 Horizontal 2-row layout */
+        
+        #lessmatch>.inner {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            height: 800px;
+            /* SAME AS LEFT */
+            gap: 24px;
+        }
+        
+        .movie-card {
+            width: 180px;
+            flex-shrink: 0;
+        }
+    </style>
+
+</head>
+
+<body class="bg-black text-white p-10 ">
+
+
+    <select id="dropSelect " class="bg-gray-800 p-3 rounded w-80 ">
+    <option value="Avatar ">Avatar</option>
+    <option value="Titanic ">Titanic</option>
+    <option value="Batman ">Batman</option>
+</select>
+
+    <button id="explorebtn " class="bg-red-600 px-6 py-3 rounded ml-4 ">
+    Explore
+</button>
+
+
+    <div class="grid grid-cols-12 gap-6 mt-10 ">
+
+
+        <div class="col-span-5 bg-gray-900 rounded-xl overflow-hidden ">
+            <div class="h-[800px] relative ">
+
+                <img id="mostMATCHImg " class="w-full h-full object-cover " src=" ">
+
+                <div class="absolute bottom-0 p-6 bg-gradient-to-t from-black w-full ">
+
+                    <h2 id="mostMatchTitle " class="text-3xl font-bold "></h2>
+
+                    <p id="MostMatchGenre "></p>
+                    <p id="MostMatchDate "></p>
+                    <p id="mostMatchRate "></p>
+                    <p id="MostMatchTag "></p>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div id="lessmatch " class="col-span-7 overflow-x-auto no-scrollbar ">
+
+            <div class="inner "></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js "></script>
+
+</body>
+
+</html> -->
